@@ -1,6 +1,6 @@
 ## Install
 
-To run the code,
+To run the code, you need to install
 
 * Python
 * TensorFlow
