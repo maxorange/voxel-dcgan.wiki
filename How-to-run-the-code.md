@@ -1,8 +1,9 @@
 ## Install
 
-To run the code, you need to install
-* Python
-* TensorFlow
+To run the code, you first need to install.
+* tensorflow https://github.com/tensorflow/tensorflow
+* numpy https://github.com/numpy/numpy
+* binvox-rw-py https://github.com/dimatura/binvox-rw-py
 
 I recommend you to install Python from pyenv.
 
