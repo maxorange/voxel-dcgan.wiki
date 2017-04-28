@@ -10,7 +10,7 @@ After you have installed pyenv, you can install Python with the following comman
 ```
 $ pyenv install 2.7.12
 ```
-If you don't get any error messages, Python has been installed.
+If you don't get any error messages, Python has been successfully installed.
 
 The next step is to install three Python packages:
 * [tensorflow](https://github.com/tensorflow/tensorflow)
@@ -26,12 +26,21 @@ In case you run the code on GPUs, you need to install TensorFlow with GPU suppor
 ```
 $ pip install tensorflow-gpu
 ```
-If you have troubles with installing TensorFlow, please see [official installation guide](https://www.tensorflow.org/install/).
+Any troubles with installing TensorFlow, please see [official installation guide](https://www.tensorflow.org/install/).
 
-binvox-rw-py can not be installed using pip now. You can install this package by putting ```binvox_rw.py``` to your project folder or copying it to site-packages directory. In your case, you just put the file in ```voxel-dcgan``` folder and rename the file to ```binvox.py```.
+binvox-rw-py can not be installed using pip now. You can install this package by putting ```binvox_rw.py``` to your project folder or copying it to site-packages directory. In my case, I just put the file in ```voxel-dcgan``` folder and rename the file to ```binvox.py```.
 
-### Install binvox
+### Install Binvox
 
+Binvox is required when you convert mesh models (.obj, .stl, .ply, etc...) to volumetric models.
+Binvox installation is simple. If you are using macOS or Linux, please follow the steps below.
+
+1. download binvox from [http://www.patrickmin.com/binvox/](http://www.patrickmin.com/binvox/).
+2. move the downloaded file to ```/usr/local/bin```.
+```
+$ sudo mv ~/Downloads/binvox /usr/local/bin
+```
+3. run the following command:
 ```
 $ binvox
 
@@ -43,7 +52,7 @@ Success!
 
 ## Dataset
 
-I used [ShapeNetCore](https://www.shapenet.org/) dataset for training voxelDCGAN. 3D models are provided as OBJ file format. Accordingly, I converted them to volumetric models using binvox.
+I used [ShapeNetCore](https://www.shapenet.org/) dataset for training voxelDCGAN. 3D models are provided as .obj file format. Accordingly, I converted them to volumetric models using binvox.
 
 For the conversion, the following code may be helpful.
 ```python
@@ -66,14 +75,20 @@ with open(os.devnull, 'w') as devnull:
             print i, path
 ```
 
-**3D dataset list**
+### 3D dataset list
 * [ShapeNet](https://www.shapenet.org/)
 * [Princeton Modelnet](http://modelnet.cs.princeton.edu/)
 
 ## Training
 
 Once you have finished previous sections, next we train the generator and the discriminator.
-To train the networks, you just run ```train.py```:
+
+To train the networks, you first specify dataset path in ```config.py```
+```python
+dataset_path = "path/to/dataset/*.binvox"
+params_path = ""
+```
+and then run ```train.py```
 ```
 $ python train.py
 ```
