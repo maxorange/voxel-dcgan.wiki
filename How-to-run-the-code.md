@@ -8,7 +8,7 @@ I recommend you to install Python from pyenv.
 
 ## Training
 
-To train the networks, you run by the following command
+To train the networks, you just run ```train.py```.
 ```
 $ python train.py
 ```
