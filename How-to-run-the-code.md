@@ -5,7 +5,7 @@ To run the code,
 * Python
 * TensorFlow
 
-## Hello world
+## Training
 
 ```
 $ python train.py
